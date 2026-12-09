@@ -1,0 +1,69 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(**/.env)",
+      "Write(**/.env)",
+      "Edit(**/.env.local)",
+      "Write(**/.env.local)",
+      "Edit(**/.env.dev)",
+      "Write(**/.env.dev)",
+      "Edit(**/.env.development)",
+      "Write(**/.env.development)",
+      "Edit(**/.env.development.local)",
+      "Write(**/.env.development.local)",
+      "Edit(**/.env.prod)",
+      "Write(**/.env.prod)",
+      "Edit(**/.env.production)",
+      "Write(**/.env.production)",
+      "Edit(**/.env.production.local)",
+      "Write(**/.env.production.local)",
+      "Edit(**/.env.staging)",
+      "Write(**/.env.staging)",
+      "Edit(**/.env.test)",
+      "Write(**/.env.test)",
+      "Edit(**/.env.test.local)",
+      "Write(**/.env.test.local)",
+      "Edit(**/*.pem)",
+      "Write(**/*.pem)",
+      "Edit(**/*.key)",
+      "Write(**/*.key)",
+      "Edit(**/credentials.json)",
+      "Write(**/credentials.json)",
+      "Edit(~/.ssh/**)",
+      "Write(~/.ssh/**)",
+      "Edit(~/.aws/**)",
+      "Write(~/.aws/**)",
+      "Edit(~/.netrc)",
+      "Write(~/.netrc)",
+      "Edit(~/.claude/settings.json)",
+      "Write(~/.claude/settings.json)",
+      "Edit(~/.claude/settings.local.json)",
+      "Write(~/.claude/settings.local.json)",
+      "Edit(~/.claude/hooks/**)",
+      "Write(~/.claude/hooks/**)"
+    ],
+    "ask": [
+      "Edit(**/.claude/settings.json)",
+      "Write(**/.claude/settings.json)",
+      "Edit(**/.claude/settings.local.json)",
+      "Write(**/.claude/settings.local.json)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/git-guard.sh"
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/danger-guard.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
